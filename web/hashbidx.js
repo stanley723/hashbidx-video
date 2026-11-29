@@ -4,6 +4,7 @@
 // 2. The api_key field shows dots instead of the key.
 // 3. The "HashBidX API Key" box has a "Verify and save key" button and a status line that says whether a key is
 //    saved on this computer. After a key is saved the field is emptied, so the key never sits in a canvas.
+// 4. The key dots of every HashBidX box read "BYOK".
 // If anything here fails, the boxes still work as plain ComfyUI boxes.
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
@@ -264,6 +265,24 @@ api.addEventListener("execution_error", (event) => {
   } catch (e) { console.warn("[HashBidX]", e); }
 });
 
+// The key dots read "BYOK" (bring your own key): the output of the "HashBidX API Key" box and the key input of
+// every HashBidX box. Only the text shown changes. The input keeps its name "hashbidx" in saved canvases, so
+// canvases made with earlier versions load and run unchanged.
+const KEY_TYPE = "HASHBIDX_AUTH";
+const KEY_LABEL = "BYOK";
+function labelKeyDots(node) {
+  let changed = false;
+  for (const slot of [...(node.inputs || []), ...(node.outputs || [])]) {
+    if (slot && slot.type === KEY_TYPE && slot.label !== KEY_LABEL) { slot.label = KEY_LABEL; changed = true; }
+  }
+  if (changed) node.setDirtyCanvas?.(true, true);
+}
+
+function isOurs(node) {
+  const cls = node?.comfyClass || node?.constructor?.comfyClass || "";
+  return typeof cls === "string" && cls.startsWith("HashBidX");
+}
+
 app.registerExtension({
   name: "HashBidX.Video",
   nodeCreated(node) {
@@ -271,8 +290,21 @@ app.registerExtension({
       const cls = node.comfyClass || node.constructor?.comfyClass;
       if (cls in LINKED) linkModel(node, LINKED[cls]);
       if (cls === "HashBidXAPIKey") { maskKey(node); keyStatus(node); }
+      if (isOurs(node)) {
+        labelKeyDots(node);
+        // A saved canvas brings its own dot names, so label again once it is loaded.
+        const onConfigure = node.onConfigure;
+        node.onConfigure = function (...args) {
+          const r = onConfigure ? onConfigure.apply(this, args) : undefined;
+          try { labelKeyDots(node); } catch (e) { console.warn("[HashBidX]", e); }
+          return r;
+        };
+      }
     } catch (e) {
       console.warn("[HashBidX] the box works, without the extra helpers:", e);
     }
+  },
+  loadedGraphNode(node) {
+    try { if (isOurs(node)) labelKeyDots(node); } catch (e) { console.warn("[HashBidX]", e); }
   },
 });

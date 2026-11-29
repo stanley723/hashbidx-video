@@ -17,20 +17,33 @@ HashBidX boxes use ComfyUI's standard connections, so they sit inside the workfl
 - **In:** any box that outputs an image (your local Flux or SDXL workflow, **Load Image**, a folder of character pictures) feeds `first_frame`, `last_frame` or the references. Any box that outputs text feeds the prompt.
 - **Out:** the video goes into any box that takes a video (upscaling, frame interpolation, colour, joining clips, **Save Video**), and the `last_frame` picture goes into any box that takes an image.
 
+### Which dot connects to which
+ComfyUI joins two dots of the same kind (they have the same colour) and refuses a pair that does not match, so a wrong line cannot be made. HashBidX boxes use ComfyUI's own kinds for pictures, video, text and numbers, and the same dot names as ComfyUI's own video boxes (`prompt`, `first_frame`, `last_frame`, `reference_images`, `duration`, `resolution`, `seed`).
+
+| Kind | HashBidX dots | ComfyUI's own boxes they connect with |
+|---|---|---|
+| Picture (IMAGE) | in: `first_frame`, `last_frame`, `reference_images`, `images`, `reference_image`. Out: `last_frame`, `images` | from **Load Image**, **VAE Decode**, **Upscale Image** (their `IMAGE` dot); to **Preview Image**, **Save Image**, **Upscale Image** and any other picture input |
+| Video (VIDEO) | out: `video`, `new_part`. In: `video` of **Extend / Edit Clip** (a clip made by a HashBidX box) | to **Save Video**, **Get Video Components**, **Trim Video** and any other `video` input |
+| Text (STRING) | in: `prompt`. Out: `prompt`, `file_path`, `task_id` | from **Text**, **Concatenate Text**; to **Preview as Text** |
+| Number (INT) | in: `duration`. Out: `duration` | from **Int** |
+| HashBidX only | `BYOK` (the key), `camera`, `references` | only between HashBidX boxes, always dot to dot with the same name |
+
 Template **10 Use it in your own workflow** shows both sides. One limit today: a reference video or reference audio has to be a public https link; it cannot be read from a file on your computer yet.
 
 ## Add your key (once)
 1. Get a key on the **API Keys** page at https://hashbidx.ai.
-2. In ComfyUI open **Templates**, choose **hashbidx-video** at the bottom of the list, and open any template, for example **01 Text to video**.
-3. The **HashBidX API Key** box is frame **1** at the top left of every template, with a line to the first HashBidX box. Paste the key into **api_key** (it shows as dots) and click **Verify and save key**.
-4. The key is checked with HashBidX, saved on this computer and the field is emptied again. The box now shows the last four characters of the saved key, in every template. Nothing is generated or charged by this step.
+2. In ComfyUI open **Templates**, choose **hashbidx-video** at the bottom of the list, and open the first card, **00 Your HashBidX key (BYOK), start here**.
+3. Paste the key into **api_key** of the **HashBidX API Key** box (it shows as dots) and click **Verify and save key**.
+4. The key is checked with HashBidX, saved on this computer and the field is emptied again. The box now shows the last four characters of the saved key. Nothing is generated or charged by this step.
 
-If you press **Run** with a key in the field instead, the same happens before anything is generated. If the key is missing or HashBidX refuses it, the run stops at this box and tells you what to do; nothing is charged.
+That is all: every HashBidX box in every template now uses the saved key, so templates 01 to 10 carry no key box. If you press **Run** before a key is saved, the run stops and tells you to open template 00; nothing is charged.
 
-The key lives in `ComfyUI/user/hashbidx/config.json`, survives plug-in updates, and is never written into workflow files, into the videos and images ComfyUI saves, or into its run history. A HashBidX box that is not connected to the key box uses the saved key as well.
+**BYOK dot.** Every HashBidX box has a **BYOK** dot at the top left, and the key box has a **BYOK** dot on its right. Connecting them is optional. It shows on the canvas which key a box uses, and one key box can feed any number of HashBidX boxes: copy the key box from template 00 into your canvas and drag from its **BYOK** dot to the **BYOK** dot of each box. A box with nothing on its **BYOK** dot uses the saved key.
+
+The key lives in `ComfyUI/user/hashbidx/config.json`, survives plug-in updates, and is never written into workflow files, into the videos and images ComfyUI saves, or into its run history.
 
 ## Quick start
-Open **Templates > hashbidx-video** and pick one. The cards are numbered 01 to 10. Inside every template the boxes sit in numbered frames that run from left to right: frame 1 is the key box, the last frame plays the result, and the note on the left explains each frame by its number.
+Open **Templates > hashbidx-video** and pick one. Card 00 saves your key (see above). Cards 01 to 10 are the functions; you can copy the boxes of several templates into one canvas and run them together. Inside every template the boxes sit in numbered frames that run from left to right: the last frame plays the result, and the note explains each frame by its number.
 
 | Template | What it does |
 |---|---|
@@ -50,14 +63,14 @@ The finished clip plays in the **Save Video** node and is saved to `ComfyUI/outp
 ## Nodes
 | Node | What it does |
 |---|---|
-| **HashBidX API Key** | Paste your key once and click **Verify and save key**: it is checked, saved on this computer and the field is emptied. The box shows the last four characters of the saved key. Connect `hashbidx` to the first HashBidX box; every other HashBidX box uses the same saved key. |
+| **HashBidX API Key** | Paste your key once and click **Verify and save key**: it is checked, saved on this computer and the field is emptied. The box shows the last four characters of the saved key. Every HashBidX box then uses the saved key. Optional: connect its **BYOK** dot to the **BYOK** dot of any number of HashBidX boxes. |
 | **HashBidX Video (Seedance / H3 / Wan)** | Generates the clip: text-to-video, image-to-video, first + last frame, or references. Outputs the video and its **last frame**. |
 | **HashBidX Camera & Lens** | Dropdowns for shot size, camera move (and a second move that follows it), lens look, depth of field, lighting, genre, era look, colour grade and pacing. Connect `camera` to the Video node. |
-| **HashBidX Multi-Shot Prompt** | Write up to 4 shots with seconds each; it builds one timed prompt for cuts inside a single clip. Connect `prompt` to the Video node's prompt and use `total_seconds` as the duration. |
+| **HashBidX Multi-Shot Prompt** | Write up to 4 shots with seconds each; it builds one timed prompt for cuts inside a single clip. Connect `prompt` to the Video box's `prompt` and `duration` to its `duration`. |
 | **HashBidX Reference Pack** | A folder of character / product images (plus optional reference video and audio links) for consistent subjects. Connect `references` to the Video node. Its `legend` output lists which picture is Image 1, Image 2 and so on, the names to use in the prompt. |
-| **HashBidX Extend / Edit Clip** | **Extend** continues a finished clip; **edit** changes something in it and keeps the rest. Connect the `task_id` of a HashBidX Video node to `source_task_id`, or paste a public https link to any clip. Works with every video model. |
+| **HashBidX Extend / Edit Clip** | **Extend** continues a finished clip; **edit** changes something in it and keeps the rest. Connect the `video` output of a HashBidX Video box to its `video` input, or paste a public https link to any clip. Works with every video model. |
 | **HashBidX Image** | Makes pictures from a prompt (a first frame, storyboard frames, a character sheet). With a `reference_image` connected it changes or restyles that picture. |
-| **HashBidX Shot Writer (idea to shots)** | Turns a short idea into a timed shot list, or into one detailed prompt, with a HashBidX text model. Connect `prompt` and `total_seconds` to the Video node. |
+| **HashBidX Shot Writer (idea to shots)** | Turns a short idea into a timed shot list, or into one detailed prompt, with a HashBidX text model. Connect `prompt` to `prompt` and `duration` to `duration` of the Video box. |
 
 ## Use
 On **HashBidX Video**:
@@ -69,7 +82,7 @@ On **HashBidX Video**:
 
 On **HashBidX Extend / Edit Clip**:
 - `mode`: **extend** (the prompt says what happens next) or **edit** (the prompt says what to change)
-- the source clip: connect `task_id` from the node that made it, or put a public https link into `source_video_url`. A clip that only exists on your computer needs a link first.
+- the source clip: connect the `video` output of the HashBidX box that made it to `video`, or put a public https link into `source_video_url`. A clip that only exists on your computer needs a link first. (`source_task_id` still works: paste a task id or connect a `task_id` output.)
 - `duration`: seconds of the new part. For an edit, use the length of the source clip.
 - `join_with_source` (extend): the `video` output is the source and the new part as one clip; `new_part` is the new part alone.
 - a link to a finished clip stays valid for about a day, so extend or edit a clip soon after making it.

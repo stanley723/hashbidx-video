@@ -44,8 +44,10 @@ class HashBidXError(RuntimeError):
     pass
 
 
-NO_KEY = ("No HashBidX API key yet. Paste your key (it starts with sk-hb-) into the api_key field of the "
-          "'HashBidX API Key' box, click 'Verify and save key', then press Run again.")
+KEY_TEMPLATE = "00 Your HashBidX key (BYOK), start here"
+NO_KEY = ("No HashBidX API key yet. Open the template '%s' (Templates > hashbidx-video), paste your key (it starts "
+          "with sk-hb-) into the 'HashBidX API Key' box and click 'Verify and save key'. Then press Run here again."
+          % KEY_TEMPLATE)
 BAD_KEY = ("HashBidX did not accept this API key. Copy the whole key again from hashbidx.ai > API Keys (it starts "
            "with sk-hb-), paste it into the 'HashBidX API Key' box and click 'Verify and save key'.")
 

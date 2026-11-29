@@ -1,99 +1,48 @@
 {
-  "id": "21606f56-8675-4beb-ae93-b1ec254246ca",
+  "id": "4861e723-2334-43c2-975d-a49001b780f1",
   "revision": 0,
-  "last_node_id": 9,
-  "last_link_id": 9,
+  "last_node_id": 8,
+  "last_link_id": 8,
   "nodes": [
     {
       "id": 1,
-      "type": "HashBidXAPIKey",
-      "pos": [
-        90,
-        220
-      ],
-      "size": [
-        380,
-        172
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "api_key",
-          "name": "api_key",
-          "type": "STRING",
-          "widget": {
-            "name": "api_key"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "hashbidx",
-          "name": "hashbidx",
-          "type": "HASHBIDX_AUTH",
-          "links": [
-            1
-          ]
-        },
-        {
-          "localized_name": "status",
-          "name": "status",
-          "type": "STRING",
-          "links": null
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "HashBidXAPIKey"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "api_key": ""
-      }
-    },
-    {
-      "id": 2,
       "type": "MarkdownNote",
       "pos": [
         90,
-        928
+        646
       ],
       "size": [
         560,
-        208
+        218
       ],
       "flags": {},
-      "order": 1,
+      "order": 0,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "**Use it in your own workflow**\n\nHashBidX boxes use ComfyUI's standard connections, so they fit between the boxes you already use. Follow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **Before, your own boxes**: any box that outputs an IMAGE can feed **first_frame**, **last_frame** or a reference. Here **Upscale Image** crops the picture to 16:9 first. A picture from your own local model connects the same way.\n3. **HashBidX Video**: makes the clip.\n4. **After, your own boxes**: the **video** output goes into any box that takes a VIDEO. Here the frames are enlarged 1.5 times and put back together with the sound.\n5. **Result**: press **Run**. Replace the boxes before and after with your own."
+        "**Use it in your own workflow**\n\nHashBidX boxes use ComfyUI's standard connections, so they fit between the boxes you already use. Follow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **Before, your own boxes**: any box that outputs an IMAGE can feed **first_frame**, **last_frame** or a reference. Here **Upscale Image** crops the picture to 16:9 first. A picture from your own local model connects the same way.\n2. **HashBidX Video**: makes the clip.\n3. **After, your own boxes**: the **video** output goes into any box that takes a VIDEO. Here the frames are enlarged 1.5 times and put back together with the sound.\n4. **Result**: press **Run**. Replace the boxes before and after with your own."
       ],
       "widgets_values_named": {
-        "text": "**Use it in your own workflow**\n\nHashBidX boxes use ComfyUI's standard connections, so they fit between the boxes you already use. Follow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **Before, your own boxes**: any box that outputs an IMAGE can feed **first_frame**, **last_frame** or a reference. Here **Upscale Image** crops the picture to 16:9 first. A picture from your own local model connects the same way.\n3. **HashBidX Video**: makes the clip.\n4. **After, your own boxes**: the **video** output goes into any box that takes a VIDEO. Here the frames are enlarged 1.5 times and put back together with the sound.\n5. **Result**: press **Run**. Replace the boxes before and after with your own."
+        "text": "**Use it in your own workflow**\n\nHashBidX boxes use ComfyUI's standard connections, so they fit between the boxes you already use. Follow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **Before, your own boxes**: any box that outputs an IMAGE can feed **first_frame**, **last_frame** or a reference. Here **Upscale Image** crops the picture to 16:9 first. A picture from your own local model connects the same way.\n2. **HashBidX Video**: makes the clip.\n3. **After, your own boxes**: the **video** output goes into any box that takes a VIDEO. Here the frames are enlarged 1.5 times and put back together with the sound.\n4. **Result**: press **Run**. Replace the boxes before and after with your own."
       },
       "color": "#432",
       "bgcolor": "#653"
     },
     {
-      "id": 3,
+      "id": 2,
       "type": "LoadImage",
       "pos": [
         90,
-        522
+        220
       ],
       "size": [
         260,
         326
       ],
       "flags": {},
-      "order": 2,
+      "order": 1,
       "mode": 0,
       "inputs": [
         {
@@ -121,7 +70,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            2
+            1
           ]
         },
         {
@@ -144,25 +93,25 @@
       }
     },
     {
-      "id": 4,
+      "id": 3,
       "type": "ImageScale",
       "pos": [
         400,
-        522
+        220
       ],
       "size": [
         250,
         170
       ],
       "flags": {},
-      "order": 3,
+      "order": 2,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
-          "link": 2
+          "link": 1
         },
         {
           "localized_name": "upscale_method",
@@ -207,7 +156,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            3
+            2
           ]
         }
       ],
@@ -228,7 +177,7 @@
       }
     },
     {
-      "id": 5,
+      "id": 4,
       "type": "HashBidXVideo",
       "pos": [
         740,
@@ -239,15 +188,16 @@
         434
       ],
       "flags": {},
-      "order": 4,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
+          "label": "BYOK",
           "localized_name": "hashbidx",
           "name": "hashbidx",
           "shape": 7,
           "type": "HASHBIDX_AUTH",
-          "link": 1
+          "link": null
         },
         {
           "localized_name": "camera",
@@ -261,7 +211,7 @@
           "name": "first_frame",
           "shape": 7,
           "type": "IMAGE",
-          "link": 3
+          "link": 2
         },
         {
           "localized_name": "last_frame",
@@ -375,7 +325,7 @@
           "name": "video",
           "type": "VIDEO",
           "links": [
-            4
+            3
           ]
         },
         {
@@ -426,7 +376,7 @@
       }
     },
     {
-      "id": 6,
+      "id": 5,
       "type": "GetVideoComponents",
       "pos": [
         1210,
@@ -437,14 +387,14 @@
         130
       ],
       "flags": {},
-      "order": 5,
+      "order": 4,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 4
+          "link": 3
         }
       ],
       "outputs": [
@@ -453,7 +403,7 @@
           "name": "images",
           "type": "IMAGE",
           "links": [
-            5
+            4
           ]
         },
         {
@@ -461,7 +411,7 @@
           "name": "audio",
           "type": "AUDIO",
           "links": [
-            7
+            6
           ]
         },
         {
@@ -469,7 +419,7 @@
           "name": "fps",
           "type": "FLOAT",
           "links": [
-            8
+            7
           ]
         },
         {
@@ -490,7 +440,7 @@
       }
     },
     {
-      "id": 7,
+      "id": 6,
       "type": "ImageScaleBy",
       "pos": [
         1450,
@@ -501,14 +451,14 @@
         100
       ],
       "flags": {},
-      "order": 6,
+      "order": 5,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
-          "link": 5
+          "link": 4
         },
         {
           "localized_name": "upscale_method",
@@ -535,7 +485,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            6
+            5
           ]
         }
       ],
@@ -552,7 +502,7 @@
       }
     },
     {
-      "id": 8,
+      "id": 7,
       "type": "CreateVideo",
       "pos": [
         1710,
@@ -563,21 +513,21 @@
         190
       ],
       "flags": {},
-      "order": 7,
+      "order": 6,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 6
+          "link": 5
         },
         {
           "localized_name": "audio",
           "name": "audio",
           "shape": 7,
           "type": "AUDIO",
-          "link": 7
+          "link": 6
         },
         {
           "localized_name": "fps",
@@ -586,7 +536,7 @@
           "widget": {
             "name": "fps"
           },
-          "link": 8
+          "link": 7
         },
         {
           "localized_name": "bit_depth",
@@ -635,7 +585,7 @@
           "name": "VIDEO",
           "type": "VIDEO",
           "links": [
-            9
+            8
           ]
         }
       ],
@@ -658,7 +608,7 @@
       }
     },
     {
-      "id": 9,
+      "id": 8,
       "type": "SaveVideo",
       "pos": [
         2034,
@@ -669,14 +619,14 @@
         330
       ],
       "flags": {},
-      "order": 8,
+      "order": 7,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 9
+          "link": 8
         },
         {
           "localized_name": "filename_prefix",
@@ -742,18 +692,18 @@
   "links": [
     [
       1,
-      1,
+      2,
       0,
-      5,
+      3,
       0,
-      "HASHBIDX_AUTH"
+      "IMAGE"
     ],
     [
       2,
       3,
       0,
       4,
-      0,
+      2,
       "IMAGE"
     ],
     [
@@ -761,18 +711,18 @@
       4,
       0,
       5,
-      2,
-      "IMAGE"
-    ],
-    [
-      4,
-      5,
-      0,
-      6,
       0,
       "VIDEO"
     ],
     [
+      4,
+      5,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
       5,
       6,
       0,
@@ -782,33 +732,25 @@
     ],
     [
       6,
-      7,
-      0,
-      8,
-      0,
-      "IMAGE"
-    ],
-    [
-      7,
-      6,
+      5,
       1,
-      8,
+      7,
       1,
       "AUDIO"
     ],
     [
-      8,
-      6,
+      7,
+      5,
       2,
-      8,
+      7,
       2,
       "FLOAT"
     ],
     [
-      9,
       8,
+      7,
       0,
-      9,
+      8,
       0,
       "VIDEO"
     ]
@@ -816,22 +758,10 @@
   "groups": [
     {
       "id": 1,
-      "title": "1  Your key",
+      "title": "1  Before, your own boxes",
       "bounding": [
         70,
         146,
-        420,
-        266
-      ],
-      "color": "#8A8",
-      "flags": {}
-    },
-    {
-      "id": 2,
-      "title": "2  Before, your own boxes",
-      "bounding": [
-        70,
-        448,
         600,
         420
       ],
@@ -839,8 +769,8 @@
       "flags": {}
     },
     {
-      "id": 3,
-      "title": "3  HashBidX Video",
+      "id": 2,
+      "title": "2  HashBidX Video",
       "bounding": [
         720,
         146,
@@ -851,8 +781,8 @@
       "flags": {}
     },
     {
-      "id": 4,
-      "title": "4  After, your own boxes",
+      "id": 3,
+      "title": "3  After, your own boxes",
       "bounding": [
         1190,
         146,
@@ -863,8 +793,8 @@
       "flags": {}
     },
     {
-      "id": 5,
-      "title": "5  Result",
+      "id": 4,
+      "title": "4  Result",
       "bounding": [
         2014,
         146,

@@ -1,99 +1,48 @@
 {
-  "id": "f73977f6-4ee3-4074-9d08-8f0335e81fe5",
+  "id": "637ed757-7720-4997-9f6f-e05c7e73fcac",
   "revision": 0,
-  "last_node_id": 8,
-  "last_link_id": 6,
+  "last_node_id": 7,
+  "last_link_id": 5,
   "nodes": [
     {
       "id": 1,
-      "type": "HashBidXAPIKey",
-      "pos": [
-        90,
-        220
-      ],
-      "size": [
-        380,
-        172
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "api_key",
-          "name": "api_key",
-          "type": "STRING",
-          "widget": {
-            "name": "api_key"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "hashbidx",
-          "name": "hashbidx",
-          "type": "HASHBIDX_AUTH",
-          "links": [
-            1
-          ]
-        },
-        {
-          "localized_name": "status",
-          "name": "status",
-          "type": "STRING",
-          "links": null
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "HashBidXAPIKey"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "api_key": ""
-      }
-    },
-    {
-      "id": 2,
       "type": "MarkdownNote",
       "pos": [
         90,
-        472
+        176
       ],
       "size": [
         380,
-        288
+        252
       ],
       "flags": {},
-      "order": 1,
+      "order": 0,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "**Multi-shot video with camera control**\n\nFollow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **Shots and camera**: **Camera & Lens** sets shot size, camera move, lens and lighting from lists. **Multi-Shot Prompt** holds the shots and their seconds. Edit the text to change the story.\n3. **Clip 1**: films those shots.\n4. **Result, clip 1**: clip 1 plays here.\n5. **Clip 2**: starts on the last frame of clip 1 (the line from **last_frame** to **first_frame**), so the two clips continue each other. Its own prompt says what happens next.\n6. **Result, clip 2**: press **Run**. Clip 2 plays here.\n\nSwap models, shots and presets freely.\n\nThe key box is wired to the first HashBidX box. The other HashBidX boxes use the same saved key."
+        "**Multi-shot video with camera control**\n\nFollow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **Shots and camera**: **Camera & Lens** sets shot size, camera move, lens and lighting from lists. **Multi-Shot Prompt** holds the shots and their seconds. Edit the text to change the story.\n2. **Clip 1**: films those shots.\n3. **Result, clip 1**: clip 1 plays here.\n4. **Clip 2**: starts on the last frame of clip 1 (the line from **last_frame** to **first_frame**), so the two clips continue each other. Its own prompt says what happens next.\n5. **Result, clip 2**: press **Run**. Clip 2 plays here.\n\nSwap models, shots and presets freely."
       ],
       "widgets_values_named": {
-        "text": "**Multi-shot video with camera control**\n\nFollow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **Shots and camera**: **Camera & Lens** sets shot size, camera move, lens and lighting from lists. **Multi-Shot Prompt** holds the shots and their seconds. Edit the text to change the story.\n3. **Clip 1**: films those shots.\n4. **Result, clip 1**: clip 1 plays here.\n5. **Clip 2**: starts on the last frame of clip 1 (the line from **last_frame** to **first_frame**), so the two clips continue each other. Its own prompt says what happens next.\n6. **Result, clip 2**: press **Run**. Clip 2 plays here.\n\nSwap models, shots and presets freely.\n\nThe key box is wired to the first HashBidX box. The other HashBidX boxes use the same saved key."
+        "text": "**Multi-shot video with camera control**\n\nFollow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **Shots and camera**: **Camera & Lens** sets shot size, camera move, lens and lighting from lists. **Multi-Shot Prompt** holds the shots and their seconds. Edit the text to change the story.\n2. **Clip 1**: films those shots.\n3. **Result, clip 1**: clip 1 plays here.\n4. **Clip 2**: starts on the last frame of clip 1 (the line from **last_frame** to **first_frame**), so the two clips continue each other. Its own prompt says what happens next.\n5. **Result, clip 2**: press **Run**. Clip 2 plays here.\n\nSwap models, shots and presets freely."
       },
       "color": "#432",
       "bgcolor": "#653"
     },
     {
-      "id": 3,
+      "id": 2,
       "type": "HashBidXCamera",
       "pos": [
         570,
-        330
+        220
       ],
       "size": [
         330,
         300
       ],
       "flags": {},
-      "order": 2,
+      "order": 1,
       "mode": 0,
       "inputs": [
         {
@@ -198,7 +147,7 @@
           "name": "camera",
           "type": "HASHBIDX_CAMERA",
           "links": [
-            2
+            1
           ]
         },
         {
@@ -237,18 +186,18 @@
       }
     },
     {
-      "id": 4,
+      "id": 3,
       "type": "HashBidXMultiShot",
       "pos": [
         570,
-        690
+        580
       ],
       "size": [
         330,
         440
       ],
       "flags": {},
-      "order": 3,
+      "order": 2,
       "mode": 0,
       "inputs": [
         {
@@ -339,12 +288,12 @@
           "name": "prompt",
           "type": "STRING",
           "links": [
-            3
+            2
           ]
         },
         {
-          "localized_name": "total_seconds",
-          "name": "total_seconds",
+          "localized_name": "duration",
+          "name": "duration",
           "type": "INT",
           "links": null
         }
@@ -376,7 +325,7 @@
       }
     },
     {
-      "id": 5,
+      "id": 4,
       "type": "HashBidXVideo",
       "pos": [
         1000,
@@ -387,22 +336,23 @@
         434
       ],
       "flags": {},
-      "order": 4,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
+          "label": "BYOK",
           "localized_name": "hashbidx",
           "name": "hashbidx",
           "shape": 7,
           "type": "HASHBIDX_AUTH",
-          "link": 1
+          "link": null
         },
         {
           "localized_name": "camera",
           "name": "camera",
           "shape": 7,
           "type": "HASHBIDX_CAMERA",
-          "link": 2
+          "link": 1
         },
         {
           "localized_name": "first_frame",
@@ -448,7 +398,7 @@
           "widget": {
             "name": "prompt"
           },
-          "link": 3
+          "link": 2
         },
         {
           "localized_name": "duration",
@@ -523,7 +473,7 @@
           "name": "video",
           "type": "VIDEO",
           "links": [
-            4
+            3
           ]
         },
         {
@@ -531,7 +481,7 @@
           "name": "last_frame",
           "type": "IMAGE",
           "links": [
-            5
+            4
           ]
         },
         {
@@ -576,7 +526,7 @@
       }
     },
     {
-      "id": 6,
+      "id": 5,
       "type": "SaveVideo",
       "pos": [
         1490,
@@ -587,14 +537,14 @@
         330
       ],
       "flags": {},
-      "order": 5,
+      "order": 4,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 4
+          "link": 3
         },
         {
           "localized_name": "filename_prefix",
@@ -657,7 +607,7 @@
       }
     },
     {
-      "id": 7,
+      "id": 6,
       "type": "HashBidXVideo",
       "pos": [
         1490,
@@ -668,10 +618,11 @@
         434
       ],
       "flags": {},
-      "order": 6,
+      "order": 5,
       "mode": 0,
       "inputs": [
         {
+          "label": "BYOK",
           "localized_name": "hashbidx",
           "name": "hashbidx",
           "shape": 7,
@@ -690,7 +641,7 @@
           "name": "first_frame",
           "shape": 7,
           "type": "IMAGE",
-          "link": 5
+          "link": 4
         },
         {
           "localized_name": "last_frame",
@@ -804,7 +755,7 @@
           "name": "video",
           "type": "VIDEO",
           "links": [
-            6
+            5
           ]
         },
         {
@@ -855,7 +806,7 @@
       }
     },
     {
-      "id": 8,
+      "id": 7,
       "type": "SaveVideo",
       "pos": [
         1980,
@@ -866,14 +817,14 @@
         330
       ],
       "flags": {},
-      "order": 7,
+      "order": 6,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 6
+          "link": 5
         },
         {
           "localized_name": "filename_prefix",
@@ -939,49 +890,41 @@
   "links": [
     [
       1,
-      1,
-      0,
-      5,
-      0,
-      "HASHBIDX_AUTH"
-    ],
-    [
       2,
-      3,
       0,
-      5,
+      4,
       1,
       "HASHBIDX_CAMERA"
     ],
     [
+      2,
       3,
-      4,
       0,
-      5,
+      4,
       7,
       "STRING"
     ],
     [
+      3,
       4,
-      5,
       0,
-      6,
+      5,
       0,
       "VIDEO"
     ],
     [
-      5,
-      5,
+      4,
+      4,
       1,
-      7,
+      6,
       2,
       "IMAGE"
     ],
     [
+      5,
       6,
-      7,
       0,
-      8,
+      7,
       0,
       "VIDEO"
     ]
@@ -989,22 +932,10 @@
   "groups": [
     {
       "id": 1,
-      "title": "1  Your key",
-      "bounding": [
-        70,
-        146,
-        420,
-        266
-      ],
-      "color": "#8A8",
-      "flags": {}
-    },
-    {
-      "id": 2,
-      "title": "2  Shots and camera",
+      "title": "1  Shots and camera",
       "bounding": [
         550,
-        256,
+        146,
         370,
         894
       ],
@@ -1012,8 +943,8 @@
       "flags": {}
     },
     {
-      "id": 3,
-      "title": "3  Clip 1",
+      "id": 2,
+      "title": "2  Clip 1",
       "bounding": [
         980,
         146,
@@ -1024,8 +955,8 @@
       "flags": {}
     },
     {
-      "id": 4,
-      "title": "4  Result, clip 1",
+      "id": 3,
+      "title": "3  Result, clip 1",
       "bounding": [
         1470,
         146,
@@ -1036,8 +967,8 @@
       "flags": {}
     },
     {
-      "id": 5,
-      "title": "5  Clip 2",
+      "id": 4,
+      "title": "4  Clip 2",
       "bounding": [
         1470,
         606,
@@ -1048,8 +979,8 @@
       "flags": {}
     },
     {
-      "id": 6,
-      "title": "6  Result, clip 2",
+      "id": 5,
+      "title": "5  Result, clip 2",
       "bounding": [
         1960,
         606,
@@ -1065,7 +996,7 @@
     "ds": {
       "scale": 0.6,
       "offset": [
-        53,
+        33,
         21
       ]
     }

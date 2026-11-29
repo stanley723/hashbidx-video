@@ -1,88 +1,37 @@
 {
-  "id": "319f84bf-e7b5-4ec0-9cfa-e28c5c914570",
+  "id": "9765e75c-3804-445d-a7d4-cdcc822bb1f7",
   "revision": 0,
-  "last_node_id": 6,
-  "last_link_id": 5,
+  "last_node_id": 5,
+  "last_link_id": 4,
   "nodes": [
     {
       "id": 1,
-      "type": "HashBidXAPIKey",
-      "pos": [
-        90,
-        220
-      ],
-      "size": [
-        380,
-        172
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "api_key",
-          "name": "api_key",
-          "type": "STRING",
-          "widget": {
-            "name": "api_key"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "hashbidx",
-          "name": "hashbidx",
-          "type": "HASHBIDX_AUTH",
-          "links": [
-            1
-          ]
-        },
-        {
-          "localized_name": "status",
-          "name": "status",
-          "type": "STRING",
-          "links": null
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "HashBidXAPIKey"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "api_key": ""
-      }
-    },
-    {
-      "id": 2,
       "type": "MarkdownNote",
       "pos": [
         90,
-        472
+        176
       ],
       "size": [
         380,
-        276
+        240
       ],
       "flags": {},
-      "order": 1,
+      "order": 0,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "**Idea to storyboard to video**\n\nFollow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **Your idea**: type your idea into **Shot Writer** and set the length and the number of shots. A HashBidX text model writes the shot list.\n3. **The shot list**: the text that was written shows here.\n4. **Make the video**: films the shot list as one clip. The prompt and the duration come in over the two lines.\n5. **Result**: press **Run**. The clip plays here.\n\nNot happy with the shots? Press **Run** again for a new version, or copy the text into the video box and edit it by hand. The text model costs a fraction of a cent per run.\n\nThe key box is wired to the first HashBidX box. The other HashBidX boxes use the same saved key."
+        "**Idea to storyboard to video**\n\nFollow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **Your idea**: type your idea into **Shot Writer** and set the length and the number of shots. A HashBidX text model writes the shot list.\n2. **The shot list**: the text that was written shows here.\n3. **Make the video**: films the shot list as one clip. The prompt and the duration come in over the two lines.\n4. **Result**: press **Run**. The clip plays here.\n\nNot happy with the shots? Press **Run** again for a new version, or copy the text into the video box and edit it by hand. The text model costs a fraction of a cent per run."
       ],
       "widgets_values_named": {
-        "text": "**Idea to storyboard to video**\n\nFollow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **Your idea**: type your idea into **Shot Writer** and set the length and the number of shots. A HashBidX text model writes the shot list.\n3. **The shot list**: the text that was written shows here.\n4. **Make the video**: films the shot list as one clip. The prompt and the duration come in over the two lines.\n5. **Result**: press **Run**. The clip plays here.\n\nNot happy with the shots? Press **Run** again for a new version, or copy the text into the video box and edit it by hand. The text model costs a fraction of a cent per run.\n\nThe key box is wired to the first HashBidX box. The other HashBidX boxes use the same saved key."
+        "text": "**Idea to storyboard to video**\n\nFollow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **Your idea**: type your idea into **Shot Writer** and set the length and the number of shots. A HashBidX text model writes the shot list.\n2. **The shot list**: the text that was written shows here.\n3. **Make the video**: films the shot list as one clip. The prompt and the duration come in over the two lines.\n4. **Result**: press **Run**. The clip plays here.\n\nNot happy with the shots? Press **Run** again for a new version, or copy the text into the video box and edit it by hand. The text model costs a fraction of a cent per run."
       },
       "color": "#432",
       "bgcolor": "#653"
     },
     {
-      "id": 3,
+      "id": 2,
       "type": "HashBidXShotWriter",
       "pos": [
         570,
@@ -93,15 +42,16 @@
         280
       ],
       "flags": {},
-      "order": 2,
+      "order": 1,
       "mode": 0,
       "inputs": [
         {
+          "label": "BYOK",
           "localized_name": "hashbidx",
           "name": "hashbidx",
           "shape": 7,
           "type": "HASHBIDX_AUTH",
-          "link": 1
+          "link": null
         },
         {
           "localized_name": "idea",
@@ -165,16 +115,16 @@
           "name": "prompt",
           "type": "STRING",
           "links": [
-            2,
-            3
+            1,
+            2
           ]
         },
         {
-          "localized_name": "total_seconds",
-          "name": "total_seconds",
+          "localized_name": "duration",
+          "name": "duration",
           "type": "INT",
           "links": [
-            4
+            3
           ]
         }
       ],
@@ -201,7 +151,7 @@
       }
     },
     {
-      "id": 4,
+      "id": 3,
       "type": "PreviewAny",
       "pos": [
         1070,
@@ -212,14 +162,14 @@
         346
       ],
       "flags": {},
-      "order": 3,
+      "order": 2,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "source",
           "name": "source",
           "type": "*",
-          "link": 2
+          "link": 1
         }
       ],
       "outputs": [
@@ -237,7 +187,7 @@
       "widgets_values_named": {}
     },
     {
-      "id": 5,
+      "id": 4,
       "type": "HashBidXVideo",
       "pos": [
         1070,
@@ -248,10 +198,11 @@
         434
       ],
       "flags": {},
-      "order": 4,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
+          "label": "BYOK",
           "localized_name": "hashbidx",
           "name": "hashbidx",
           "shape": 7,
@@ -309,7 +260,7 @@
           "widget": {
             "name": "prompt"
           },
-          "link": 3
+          "link": 2
         },
         {
           "localized_name": "duration",
@@ -318,7 +269,7 @@
           "widget": {
             "name": "duration"
           },
-          "link": 4
+          "link": 3
         },
         {
           "localized_name": "resolution",
@@ -384,7 +335,7 @@
           "name": "video",
           "type": "VIDEO",
           "links": [
-            5
+            4
           ]
         },
         {
@@ -435,7 +386,7 @@
       }
     },
     {
-      "id": 6,
+      "id": 5,
       "type": "SaveVideo",
       "pos": [
         1600,
@@ -446,14 +397,14 @@
         360
       ],
       "flags": {},
-      "order": 5,
+      "order": 4,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 5
+          "link": 4
         },
         {
           "localized_name": "filename_prefix",
@@ -519,41 +470,33 @@
   "links": [
     [
       1,
-      1,
-      0,
-      3,
-      0,
-      "HASHBIDX_AUTH"
-    ],
-    [
       2,
-      3,
       0,
-      4,
+      3,
       0,
       "STRING"
     ],
     [
-      3,
-      3,
+      2,
+      2,
       0,
-      5,
+      4,
       7,
       "STRING"
     ],
     [
-      4,
       3,
+      2,
       1,
-      5,
+      4,
       8,
       "INT"
     ],
     [
-      5,
-      5,
+      4,
+      4,
       0,
-      6,
+      5,
       0,
       "VIDEO"
     ]
@@ -561,19 +504,7 @@
   "groups": [
     {
       "id": 1,
-      "title": "1  Your key",
-      "bounding": [
-        70,
-        146,
-        420,
-        266
-      ],
-      "color": "#8A8",
-      "flags": {}
-    },
-    {
-      "id": 2,
-      "title": "2  Your idea",
+      "title": "1  Your idea",
       "bounding": [
         550,
         146,
@@ -584,8 +515,8 @@
       "flags": {}
     },
     {
-      "id": 3,
-      "title": "3  The shot list",
+      "id": 2,
+      "title": "2  The shot list",
       "bounding": [
         1050,
         146,
@@ -596,8 +527,8 @@
       "flags": {}
     },
     {
-      "id": 4,
-      "title": "4  Make the video",
+      "id": 3,
+      "title": "3  Make the video",
       "bounding": [
         1050,
         622,
@@ -608,8 +539,8 @@
       "flags": {}
     },
     {
-      "id": 5,
-      "title": "5  Result",
+      "id": 4,
+      "title": "4  Result",
       "bounding": [
         1580,
         622,
@@ -623,10 +554,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.66,
+      "scale": 0.67,
       "offset": [
-        42,
-        6
+        20,
+        3
       ]
     }
   },

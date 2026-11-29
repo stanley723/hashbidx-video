@@ -165,9 +165,16 @@ def hide_typed_keys(json_data):
     return json_data
 
 
+# The key input of every HashBidX box. The front end shows it as "BYOK" (web/hashbidx.js); its name in saved
+# canvases stays "hashbidx", so canvases made with earlier versions keep working.
+BYOK_TIP = ("Optional. Bring your own key: connect the BYOK dot of a 'HashBidX API Key' box here. One key box can feed "
+            "any number of HashBidX boxes. Left open, this box uses the key saved on this computer.")
+
+
 class HashBidXAPIKey:
     """The customer's own HashBidX key (BYOK). Paste it once: it is checked with HashBidX, saved on this computer and
-    the field is emptied again. Every HashBidX box connected to this one then uses the saved key."""
+    the field is emptied again. Every HashBidX box then uses the saved key, connected to this box or not. One key box
+    can be connected to any number of HashBidX boxes (BYOK dot to BYOK dot)."""
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -179,7 +186,7 @@ class HashBidXAPIKey:
         }
 
     RETURN_TYPES = ("HASHBIDX_AUTH", "STRING")
-    RETURN_NAMES = ("hashbidx", "status")
+    RETURN_NAMES = ("BYOK", "status")
     FUNCTION = "make"
     CATEGORY = "HashBidX"
     OUTPUT_NODE = True  # lets "Run" check and save the key with this box alone: nothing is generated or charged
@@ -283,7 +290,7 @@ class HashBidXVideo:
                 "audio": (AUDIO_MODES, {"default": "model default", "tooltip": "Generate sound with the video (dialogue, effects, ambience)."}),
             },
             "optional": {
-                "hashbidx": ("HASHBIDX_AUTH",),
+                "hashbidx": ("HASHBIDX_AUTH", {"tooltip": BYOK_TIP}),
                 "camera": ("HASHBIDX_CAMERA", {"tooltip": "From the 'HashBidX Camera & Lens' node."}),
                 "first_frame": ("IMAGE",),
                 "last_frame": ("IMAGE",),
@@ -329,7 +336,7 @@ class HashBidXVideo:
             ref_uris, extra, audio, ref_videos, ref_audios,
         )
         path, task_id = _run_video(Client(key, base), model, body, max_wait_seconds)
-        return {"ui": {"text": [path]}, "result": (_to_video(path), _last_frame(path), path, task_id)}
+        return {"ui": {"text": [path]}, "result": (_to_video(path, task_id), _last_frame(path), path, task_id)}
 
 
 class HashBidXCamera:
@@ -372,7 +379,7 @@ class HashBidXCamera:
 
 class HashBidXMultiShot:
     """Writes a multi-shot prompt (shot 1, shot 2, ...) with time ranges, the format Seedance uses for
-    cuts inside one clip. Connect `prompt` to the Video node's prompt input and set its duration to `total_seconds`."""
+    cuts inside one clip. Connect `prompt` to the Video box and `duration` to its duration."""
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -383,7 +390,7 @@ class HashBidXMultiShot:
         return {"required": req}
 
     RETURN_TYPES = ("STRING", "INT")
-    RETURN_NAMES = ("prompt", "total_seconds")
+    RETURN_NAMES = ("prompt", "duration")
     FUNCTION = "make"
     CATEGORY = "HashBidX"
 
@@ -522,12 +529,43 @@ def _save(data, model, task_id):
     return path
 
 
-def _to_video(path):
+_TASK_OF_FILE = {}  # clip file made in this session -> the HashBidX task that made it
+
+
+def _to_video(path, task_id=None):
+    """The clip as a ComfyUI VIDEO. It remembers which HashBidX task made it, so the Extend / Edit box can take the
+    clip over a normal video-to-video line."""
+    if task_id:
+        _TASK_OF_FILE[os.path.abspath(path)] = task_id
     try:
         from comfy_api.input_impl import VideoFromFile
-        return VideoFromFile(path)
+        video = VideoFromFile(path)
     except Exception:
         return path
+    if task_id:
+        try:
+            video.hashbidx_task_id = task_id
+        except Exception:
+            pass
+    return video
+
+
+def _task_of(video):
+    """The HashBidX task that made this VIDEO, or "" when the clip came from somewhere else."""
+    if video is None:
+        return ""
+    tid = getattr(video, "hashbidx_task_id", None)
+    if tid:
+        return str(tid)
+    src = video if isinstance(video, str) else None
+    if src is None:
+        try:
+            src = video.get_stream_source()
+        except Exception:
+            src = getattr(video, "_VideoFromFile__file", None)
+    if isinstance(src, str):
+        return _TASK_OF_FILE.get(os.path.abspath(src), "")
+    return ""
 
 
 SEEDANCE_IDS = [m for m in MODEL_IDS if "seedance" in m]
@@ -537,7 +575,7 @@ _JOINED = {}  # task id -> the joined clip made in this session, so a second ext
 
 class HashBidXExtendEdit:
     """Continue a finished clip (extend) or change something in it and keep the rest (edit). The source is a
-    clip made by a HashBidX Video node (connect its task_id) or any clip with a public https link."""
+    clip made by a HashBidX box (connect its video output to video) or any clip with a public https link."""
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -553,8 +591,9 @@ class HashBidXExtendEdit:
                 "join_with_source": ("BOOLEAN", {"default": True, "tooltip": "Extend only: the video output is the source clip and the new part as one clip."}),
             },
             "optional": {
-                "hashbidx": ("HASHBIDX_AUTH",),
-                "source_task_id": ("STRING", {"default": "", "placeholder": "connect task_id from a HashBidX Video box", "tooltip": "Connect the task_id output of a HashBidX Video node (or of another Extend / Edit node), or paste a task id."}),
+                "hashbidx": ("HASHBIDX_AUTH", {"tooltip": BYOK_TIP}),
+                "video": ("VIDEO", {"tooltip": "The clip to continue or change: connect the video output of a HashBidX Video box (or of another Extend / Edit box). A clip from anywhere else needs a public https link in source_video_url."}),
+                "source_task_id": ("STRING", {"default": "", "placeholder": "optional: a task id, instead of the video line", "tooltip": "Only needed without a video line: paste the task id of a clip made with your key, or connect a task_id output."}),
                 "source_video_url": ("STRING", {"default": "", "placeholder": "or a public https link to the source clip"}),
                 "references": ("HASHBIDX_REFS", {"tooltip": "Optional pictures the prompt refers to, e.g. the new label or product for an edit."}),
                 "camera": ("HASHBIDX_CAMERA",),
@@ -571,22 +610,27 @@ class HashBidXExtendEdit:
 
     def generate(self, mode, prompt, model, duration, resolution, ratio, audio="model default", join_with_source=True,
                  hashbidx=None, source_task_id=None, source_video_url="", references=None, camera=None,
-                 max_wait_seconds=1200, seed=0):
+                 max_wait_seconds=1200, seed=0, video=None):
         if not prompt.strip():
             raise HashBidXError("prompt is required: say what happens next (extend) or what to change (edit).")
         key, base = _auth(hashbidx)
         client = Client(key, base)
-        source_task_id = (source_task_id or "").strip()
+        # the clip on the video line wins; a pasted or connected task id and a link are the other two ways
+        source_task_id = _task_of(video) or (source_task_id or "").strip()
         url = (source_video_url or "").strip()
         info = {}
         if source_task_id:
             url, info = client.video_link(source_task_id)
+        elif video is not None and not url:
+            raise HashBidXError("The clip on the video dot was not made by a HashBidX box, so HashBidX cannot read it "
+                                "yet. Connect the video output of a HashBidX Video box instead, or put a public https "
+                                "link to your clip into source_video_url.")
         elif not url:
-            raise HashBidXError("No source clip. Connect the task_id output of a HashBidX Video node to source_task_id, "
-                                "or put a public https link into source_video_url.")
+            raise HashBidXError("No source clip. Connect the video output of a HashBidX Video box to the video dot of "
+                                "this box, or put a public https link into source_video_url.")
         elif not (url.startswith("http://") or url.startswith("https://")):
             raise HashBidXError("source_video_url must be a public http(s) link. A clip on your computer needs a link "
-                                "first; a clip made by a HashBidX Video node can be connected through task_id instead.")
+                                "first; a clip made by a HashBidX Video box can be connected from video to video instead.")
         meta = info.get("metadata") if isinstance(info.get("metadata"), dict) else {}
         offered = MODELS.get(model, {}).get("resolutions", [])
         if resolution == "same as source":
@@ -663,7 +707,7 @@ class HashBidXExtendEdit:
             except Exception as e:
                 # the new part is paid for and saved; never lose it because joining failed
                 print("[HashBidX] could not join the source clip and the new part (%s). The new part is at %s" % (e, path))
-        return {"ui": {"text": [path]}, "result": (_to_video(path), _last_frame(path), path, task_id, _to_video(new_part))}
+        return {"ui": {"text": [path]}, "result": (_to_video(path, task_id), _last_frame(path), path, task_id, _to_video(new_part, task_id))}
 
 
 IMAGE_MODELS = ["qwen-image-3.0", "qwen-image-3.0-pro"]
@@ -684,7 +728,7 @@ class HashBidXImage:
                 "count": ("INT", {"default": 1, "min": 1, "max": 4, "tooltip": "How many pictures to make in this run (each one is charged)."}),
             },
             "optional": {
-                "hashbidx": ("HASHBIDX_AUTH",),
+                "hashbidx": ("HASHBIDX_AUTH", {"tooltip": BYOK_TIP}),
                 "reference_image": ("IMAGE", {"tooltip": "Optional: one picture to change or restyle as the prompt says."}),
                 "seed": ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFF, "tooltip": "Changing it forces a new run; not sent to the API."}),
             },
@@ -784,8 +828,8 @@ def _parse_shots(text, total, n_shots):
 
 class HashBidXShotWriter:
     """Turns a short idea into a ready prompt with a HashBidX text model: either a shot list with seconds
-    (several shots in one clip) or one improved, detailed prompt. Connect `prompt` to a Video node's prompt
-    and `total_seconds` to its duration."""
+    (several shots in one clip) or one improved, detailed prompt. Connect `prompt` to a Video box's prompt
+    and `duration` to its duration."""
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -798,13 +842,13 @@ class HashBidXShotWriter:
                 "model": (TEXT_MODELS, {"default": TEXT_MODELS[0]}),
             },
             "optional": {
-                "hashbidx": ("HASHBIDX_AUTH",),
+                "hashbidx": ("HASHBIDX_AUTH", {"tooltip": BYOK_TIP}),
                 "seed": ("INT", {"default": 0, "min": 0, "max": 0xFFFFFFFF, "tooltip": "Changing it writes a new version; not sent to the API."}),
             },
         }
 
     RETURN_TYPES = ("STRING", "INT")
-    RETURN_NAMES = ("prompt", "total_seconds")
+    RETURN_NAMES = ("prompt", "duration")
     FUNCTION = "write"
     CATEGORY = "HashBidX"
 

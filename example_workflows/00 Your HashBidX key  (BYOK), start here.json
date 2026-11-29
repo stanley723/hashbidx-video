@@ -1,0 +1,110 @@
+{
+  "id": "fdd1d6b0-b0f8-489e-9914-be9589a6b9e4",
+  "revision": 0,
+  "last_node_id": 2,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        570,
+        176
+      ],
+      "size": [
+        520,
+        192
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "**Your HashBidX key (BYOK)**\n\nBring your own key: do this once, before your first run.\n\n1. Paste your key (it starts with sk-hb-) into **api_key**.\n2. Click **Verify and save key**. The green line shows the last four characters of the saved key.\n\nThat is all. The key is saved on this computer and every HashBidX box in every template uses it. You can close this tab.\n\n**Optional: show the key box on your own canvas.** Click the title of this box, copy it (Ctrl+C), paste it into your canvas (Ctrl+V) and drag a line from its **BYOK** dot to the **BYOK** dot of a HashBidX box. One key box can feed any number of boxes. A box with nothing on its **BYOK** dot uses the saved key as well."
+      ],
+      "widgets_values_named": {
+        "text": "**Your HashBidX key (BYOK)**\n\nBring your own key: do this once, before your first run.\n\n1. Paste your key (it starts with sk-hb-) into **api_key**.\n2. Click **Verify and save key**. The green line shows the last four characters of the saved key.\n\nThat is all. The key is saved on this computer and every HashBidX box in every template uses it. You can close this tab.\n\n**Optional: show the key box on your own canvas.** Click the title of this box, copy it (Ctrl+C), paste it into your canvas (Ctrl+V) and drag a line from its **BYOK** dot to the **BYOK** dot of a HashBidX box. One key box can feed any number of boxes. A box with nothing on its **BYOK** dot uses the saved key as well."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "HashBidXAPIKey",
+      "pos": [
+        90,
+        220
+      ],
+      "size": [
+        380,
+        172
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "api_key",
+          "name": "api_key",
+          "type": "STRING",
+          "widget": {
+            "name": "api_key"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "BYOK",
+          "localized_name": "BYOK",
+          "name": "BYOK",
+          "type": "HASHBIDX_AUTH",
+          "links": null
+        },
+        {
+          "localized_name": "status",
+          "name": "status",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "HashBidXAPIKey"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "api_key": ""
+      }
+    }
+  ],
+  "links": [],
+  "groups": [
+    {
+      "id": 1,
+      "title": "Your key (BYOK)",
+      "bounding": [
+        70,
+        146,
+        420,
+        266
+      ],
+      "color": "#8A8",
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 1,
+      "offset": [
+        4,
+        -46
+      ]
+    }
+  },
+  "version": 0.4
+}

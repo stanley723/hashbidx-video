@@ -1,88 +1,37 @@
 {
-  "id": "8d05964e-036b-499a-8273-11d7da1d9fe6",
+  "id": "79f7f4ff-0991-4b52-adf3-3978be6dc0f8",
   "revision": 0,
-  "last_node_id": 5,
-  "last_link_id": 3,
+  "last_node_id": 4,
+  "last_link_id": 2,
   "nodes": [
     {
       "id": 1,
-      "type": "HashBidXAPIKey",
-      "pos": [
-        90,
-        220
-      ],
-      "size": [
-        380,
-        172
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "api_key",
-          "name": "api_key",
-          "type": "STRING",
-          "widget": {
-            "name": "api_key"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "hashbidx",
-          "name": "hashbidx",
-          "type": "HASHBIDX_AUTH",
-          "links": [
-            1
-          ]
-        },
-        {
-          "localized_name": "status",
-          "name": "status",
-          "type": "STRING",
-          "links": null
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "HashBidXAPIKey"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "api_key": ""
-      }
-    },
-    {
-      "id": 2,
       "type": "MarkdownNote",
       "pos": [
         90,
-        472
+        176
       ],
       "size": [
         380,
-        252
+        216
       ],
       "flags": {},
-      "order": 1,
+      "order": 0,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "**Extend a video**\n\nFollow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **First clip**: this box makes a clip.\n3. **Extend it**: the prompt here says what happens next. The line from **task_id** to **source_task_id** tells the box which clip to continue.\n4. **Result**: press **Run**. Both parts play here as one clip.\n\nTo extend again, add another **Extend / Edit Clip** box and connect it the same way. An extension is charged for the new seconds and for reading the source clip.\n\nThe key box is wired to the first HashBidX box. The other HashBidX boxes use the same saved key."
+        "**Extend a video**\n\nFollow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **First clip**: this box makes a clip.\n2. **Extend it**: the prompt here says what happens next. The line from **video** to **video** hands it the clip to continue.\n3. **Result**: press **Run**. Both parts play here as one clip.\n\nTo extend again, add another **Extend / Edit Clip** box and connect it the same way. An extension is charged for the new seconds and for reading the source clip."
       ],
       "widgets_values_named": {
-        "text": "**Extend a video**\n\nFollow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **First clip**: this box makes a clip.\n3. **Extend it**: the prompt here says what happens next. The line from **task_id** to **source_task_id** tells the box which clip to continue.\n4. **Result**: press **Run**. Both parts play here as one clip.\n\nTo extend again, add another **Extend / Edit Clip** box and connect it the same way. An extension is charged for the new seconds and for reading the source clip.\n\nThe key box is wired to the first HashBidX box. The other HashBidX boxes use the same saved key."
+        "text": "**Extend a video**\n\nFollow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **First clip**: this box makes a clip.\n2. **Extend it**: the prompt here says what happens next. The line from **video** to **video** hands it the clip to continue.\n3. **Result**: press **Run**. Both parts play here as one clip.\n\nTo extend again, add another **Extend / Edit Clip** box and connect it the same way. An extension is charged for the new seconds and for reading the source clip."
       },
       "color": "#432",
       "bgcolor": "#653"
     },
     {
-      "id": 3,
+      "id": 2,
       "type": "HashBidXVideo",
       "pos": [
         570,
@@ -93,15 +42,16 @@
         434
       ],
       "flags": {},
-      "order": 2,
+      "order": 1,
       "mode": 0,
       "inputs": [
         {
+          "label": "BYOK",
           "localized_name": "hashbidx",
           "name": "hashbidx",
           "shape": 7,
           "type": "HASHBIDX_AUTH",
-          "link": 1
+          "link": null
         },
         {
           "localized_name": "camera",
@@ -228,7 +178,9 @@
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "links": null
+          "links": [
+            1
+          ]
         },
         {
           "localized_name": "last_frame",
@@ -246,9 +198,7 @@
           "localized_name": "task_id",
           "name": "task_id",
           "type": "STRING",
-          "links": [
-            2
-          ]
+          "links": null
         }
       ],
       "properties": {
@@ -280,7 +230,7 @@
       }
     },
     {
-      "id": 4,
+      "id": 3,
       "type": "HashBidXExtendEdit",
       "pos": [
         1070,
@@ -291,15 +241,23 @@
         460
       ],
       "flags": {},
-      "order": 3,
+      "order": 2,
       "mode": 0,
       "inputs": [
         {
+          "label": "BYOK",
           "localized_name": "hashbidx",
           "name": "hashbidx",
           "shape": 7,
           "type": "HASHBIDX_AUTH",
           "link": null
+        },
+        {
+          "localized_name": "video",
+          "name": "video",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": 1
         },
         {
           "localized_name": "references",
@@ -395,7 +353,7 @@
           "widget": {
             "name": "source_task_id"
           },
-          "link": 2
+          "link": null
         },
         {
           "localized_name": "source_video_url",
@@ -434,7 +392,7 @@
           "name": "video",
           "type": "VIDEO",
           "links": [
-            3
+            2
           ]
         },
         {
@@ -497,7 +455,7 @@
       }
     },
     {
-      "id": 5,
+      "id": 4,
       "type": "SaveVideo",
       "pos": [
         1600,
@@ -508,14 +466,14 @@
         360
       ],
       "flags": {},
-      "order": 4,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 3
+          "link": 2
         },
         {
           "localized_name": "filename_prefix",
@@ -581,25 +539,17 @@
   "links": [
     [
       1,
-      1,
+      2,
       0,
       3,
-      0,
-      "HASHBIDX_AUTH"
+      1,
+      "VIDEO"
     ],
     [
       2,
       3,
-      3,
-      4,
-      11,
-      "STRING"
-    ],
-    [
-      3,
-      4,
       0,
-      5,
+      4,
       0,
       "VIDEO"
     ]
@@ -607,19 +557,7 @@
   "groups": [
     {
       "id": 1,
-      "title": "1  Your key",
-      "bounding": [
-        70,
-        146,
-        420,
-        266
-      ],
-      "color": "#8A8",
-      "flags": {}
-    },
-    {
-      "id": 2,
-      "title": "2  First clip",
+      "title": "1  First clip",
       "bounding": [
         550,
         146,
@@ -630,8 +568,8 @@
       "flags": {}
     },
     {
-      "id": 3,
-      "title": "3  Extend it",
+      "id": 2,
+      "title": "2  Extend it",
       "bounding": [
         1050,
         146,
@@ -642,8 +580,8 @@
       "flags": {}
     },
     {
-      "id": 4,
-      "title": "4  Result",
+      "id": 3,
+      "title": "3  Result",
       "bounding": [
         1580,
         146,
@@ -657,10 +595,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.66,
+      "scale": 0.67,
       "offset": [
-        42,
-        6
+        20,
+        3
       ]
     }
   },

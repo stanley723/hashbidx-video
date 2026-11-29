@@ -1,88 +1,37 @@
 {
-  "id": "45476c8a-64a9-4fd3-92dc-9b112b408c60",
+  "id": "6794746b-921a-464b-a454-ec8a72c32591",
   "revision": 0,
-  "last_node_id": 6,
-  "last_link_id": 4,
+  "last_node_id": 5,
+  "last_link_id": 3,
   "nodes": [
     {
       "id": 1,
-      "type": "HashBidXAPIKey",
-      "pos": [
-        90,
-        220
-      ],
-      "size": [
-        380,
-        172
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "api_key",
-          "name": "api_key",
-          "type": "STRING",
-          "widget": {
-            "name": "api_key"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "hashbidx",
-          "name": "hashbidx",
-          "type": "HASHBIDX_AUTH",
-          "links": [
-            1
-          ]
-        },
-        {
-          "localized_name": "status",
-          "name": "status",
-          "type": "STRING",
-          "links": null
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "HashBidXAPIKey"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "api_key": ""
-      }
-    },
-    {
-      "id": 2,
       "type": "MarkdownNote",
       "pos": [
         90,
-        472
+        176
       ],
       "size": [
         380,
-        252
+        228
       ],
       "flags": {},
-      "order": 1,
+      "order": 0,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "**Edit a video**\n\nFollow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **First clip**: this box makes a clip.\n3. **Result, first clip**: the clip before the edit plays here.\n4. **Edit it**: **Extend / Edit Clip** is set to **edit**. Its prompt says what to change, everything else in the clip stays. Set **duration** to the length of the first clip.\n5. **Result, edited clip**: press **Run**. The edited clip plays here.\n\nAn edit is charged for the new clip and for reading the first clip.\n\nThe key box is wired to the first HashBidX box. The other HashBidX boxes use the same saved key."
+        "**Edit a video**\n\nFollow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **First clip**: this box makes a clip.\n2. **Result, first clip**: the clip before the edit plays here.\n3. **Edit it**: **Extend / Edit Clip** is set to **edit** and takes the first clip over the line from **video** to **video**. Its prompt says what to change, everything else in the clip stays. Set **duration** to the length of the first clip.\n4. **Result, edited clip**: press **Run**. The edited clip plays here.\n\nAn edit is charged for the new clip and for reading the first clip."
       ],
       "widgets_values_named": {
-        "text": "**Edit a video**\n\nFollow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **First clip**: this box makes a clip.\n3. **Result, first clip**: the clip before the edit plays here.\n4. **Edit it**: **Extend / Edit Clip** is set to **edit**. Its prompt says what to change, everything else in the clip stays. Set **duration** to the length of the first clip.\n5. **Result, edited clip**: press **Run**. The edited clip plays here.\n\nAn edit is charged for the new clip and for reading the first clip.\n\nThe key box is wired to the first HashBidX box. The other HashBidX boxes use the same saved key."
+        "text": "**Edit a video**\n\nFollow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **First clip**: this box makes a clip.\n2. **Result, first clip**: the clip before the edit plays here.\n3. **Edit it**: **Extend / Edit Clip** is set to **edit** and takes the first clip over the line from **video** to **video**. Its prompt says what to change, everything else in the clip stays. Set **duration** to the length of the first clip.\n4. **Result, edited clip**: press **Run**. The edited clip plays here.\n\nAn edit is charged for the new clip and for reading the first clip."
       },
       "color": "#432",
       "bgcolor": "#653"
     },
     {
-      "id": 3,
+      "id": 2,
       "type": "HashBidXVideo",
       "pos": [
         570,
@@ -93,15 +42,16 @@
         434
       ],
       "flags": {},
-      "order": 2,
+      "order": 1,
       "mode": 0,
       "inputs": [
         {
+          "label": "BYOK",
           "localized_name": "hashbidx",
           "name": "hashbidx",
           "shape": 7,
           "type": "HASHBIDX_AUTH",
-          "link": 1
+          "link": null
         },
         {
           "localized_name": "camera",
@@ -229,6 +179,7 @@
           "name": "video",
           "type": "VIDEO",
           "links": [
+            1,
             2
           ]
         },
@@ -248,9 +199,7 @@
           "localized_name": "task_id",
           "name": "task_id",
           "type": "STRING",
-          "links": [
-            3
-          ]
+          "links": null
         }
       ],
       "properties": {
@@ -282,7 +231,7 @@
       }
     },
     {
-      "id": 4,
+      "id": 3,
       "type": "SaveVideo",
       "pos": [
         1070,
@@ -293,14 +242,14 @@
         330
       ],
       "flags": {},
-      "order": 3,
+      "order": 2,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 2
+          "link": 1
         },
         {
           "localized_name": "filename_prefix",
@@ -363,7 +312,7 @@
       }
     },
     {
-      "id": 5,
+      "id": 4,
       "type": "HashBidXExtendEdit",
       "pos": [
         1070,
@@ -374,15 +323,23 @@
         460
       ],
       "flags": {},
-      "order": 4,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
+          "label": "BYOK",
           "localized_name": "hashbidx",
           "name": "hashbidx",
           "shape": 7,
           "type": "HASHBIDX_AUTH",
           "link": null
+        },
+        {
+          "localized_name": "video",
+          "name": "video",
+          "shape": 7,
+          "type": "VIDEO",
+          "link": 2
         },
         {
           "localized_name": "references",
@@ -478,7 +435,7 @@
           "widget": {
             "name": "source_task_id"
           },
-          "link": 3
+          "link": null
         },
         {
           "localized_name": "source_video_url",
@@ -517,7 +474,7 @@
           "name": "video",
           "type": "VIDEO",
           "links": [
-            4
+            3
           ]
         },
         {
@@ -580,7 +537,7 @@
       }
     },
     {
-      "id": 6,
+      "id": 5,
       "type": "SaveVideo",
       "pos": [
         1600,
@@ -591,14 +548,14 @@
         360
       ],
       "flags": {},
-      "order": 5,
+      "order": 4,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 4
+          "link": 3
         },
         {
           "localized_name": "filename_prefix",
@@ -664,33 +621,25 @@
   "links": [
     [
       1,
-      1,
-      0,
-      3,
-      0,
-      "HASHBIDX_AUTH"
-    ],
-    [
       2,
-      3,
       0,
-      4,
+      3,
       0,
       "VIDEO"
     ],
     [
-      3,
-      3,
-      3,
-      5,
-      11,
-      "STRING"
+      2,
+      2,
+      0,
+      4,
+      1,
+      "VIDEO"
     ],
     [
+      3,
       4,
-      5,
       0,
-      6,
+      5,
       0,
       "VIDEO"
     ]
@@ -698,19 +647,7 @@
   "groups": [
     {
       "id": 1,
-      "title": "1  Your key",
-      "bounding": [
-        70,
-        146,
-        420,
-        266
-      ],
-      "color": "#8A8",
-      "flags": {}
-    },
-    {
-      "id": 2,
-      "title": "2  First clip",
+      "title": "1  First clip",
       "bounding": [
         550,
         146,
@@ -721,8 +658,8 @@
       "flags": {}
     },
     {
-      "id": 3,
-      "title": "3  Result, first clip",
+      "id": 2,
+      "title": "2  Result, first clip",
       "bounding": [
         1050,
         146,
@@ -733,8 +670,8 @@
       "flags": {}
     },
     {
-      "id": 4,
-      "title": "4  Edit it",
+      "id": 3,
+      "title": "3  Edit it",
       "bounding": [
         1050,
         606,
@@ -745,8 +682,8 @@
       "flags": {}
     },
     {
-      "id": 5,
-      "title": "5  Result, edited clip",
+      "id": 4,
+      "title": "4  Result, edited clip",
       "bounding": [
         1580,
         606,
@@ -760,10 +697,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.66,
+      "scale": 0.67,
       "offset": [
-        42,
-        6
+        20,
+        3
       ]
     }
   },

@@ -1,99 +1,48 @@
 {
-  "id": "f7f3a16b-fe84-45f6-a14d-d60bdebc3a46",
+  "id": "b79ab6fc-248e-4a27-b5fe-dd6051c672ed",
   "revision": 0,
-  "last_node_id": 5,
-  "last_link_id": 3,
+  "last_node_id": 4,
+  "last_link_id": 2,
   "nodes": [
     {
       "id": 1,
-      "type": "HashBidXAPIKey",
-      "pos": [
-        90,
-        220
-      ],
-      "size": [
-        380,
-        172
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "api_key",
-          "name": "api_key",
-          "type": "STRING",
-          "widget": {
-            "name": "api_key"
-          },
-          "link": null
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "hashbidx",
-          "name": "hashbidx",
-          "type": "HASHBIDX_AUTH",
-          "links": [
-            1
-          ]
-        },
-        {
-          "localized_name": "status",
-          "name": "status",
-          "type": "STRING",
-          "links": null
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "HashBidXAPIKey"
-      },
-      "widgets_values": [
-        ""
-      ],
-      "widgets_values_named": {
-        "api_key": ""
-      }
-    },
-    {
-      "id": 2,
       "type": "MarkdownNote",
       "pos": [
         90,
-        472
+        176
       ],
       "size": [
         380,
-        196
+        194
       ],
       "flags": {},
-      "order": 1,
+      "order": 0,
       "mode": 0,
       "inputs": [],
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "**Image to video**\n\nFollow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **Your picture**: pick your still in **Load Image**. A sample picture is loaded, so you can press **Run** right away.\n3. **Make the video**: in **prompt**, describe the motion and the camera, not what is already in the picture. With **ratio** on \"auto\" the clip follows the shape of your still.\n4. **Result**: press **Run**. The clip plays here."
+        "**Image to video**\n\nFollow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **Your picture**: pick your still in **Load Image**. A sample picture is loaded, so you can press **Run** right away.\n2. **Make the video**: in **prompt**, describe the motion and the camera, not what is already in the picture. With **ratio** on \"auto\" the clip follows the shape of your still.\n3. **Result**: press **Run**. The clip plays here."
       ],
       "widgets_values_named": {
-        "text": "**Image to video**\n\nFollow the numbered frames from left to right.\n\n1. **Your key** (first time only): paste your HashBidX key and click **Verify and save key**. The box then shows the last four characters of the saved key.\n2. **Your picture**: pick your still in **Load Image**. A sample picture is loaded, so you can press **Run** right away.\n3. **Make the video**: in **prompt**, describe the motion and the camera, not what is already in the picture. With **ratio** on \"auto\" the clip follows the shape of your still.\n4. **Result**: press **Run**. The clip plays here."
+        "text": "**Image to video**\n\nFollow the numbered frames from left to right.\n\nFirst time? Save your key once with template **00 Your HashBidX key (BYOK), start here**. Every HashBidX box then uses it.\n\n1. **Your picture**: pick your still in **Load Image**. A sample picture is loaded, so you can press **Run** right away.\n2. **Make the video**: in **prompt**, describe the motion and the camera, not what is already in the picture. With **ratio** on \"auto\" the clip follows the shape of your still.\n3. **Result**: press **Run**. The clip plays here."
       },
       "color": "#432",
       "bgcolor": "#653"
     },
     {
-      "id": 3,
+      "id": 2,
       "type": "LoadImage",
       "pos": [
         570,
-        330
+        220
       ],
       "size": [
         320,
         330
       ],
       "flags": {},
-      "order": 2,
+      "order": 1,
       "mode": 0,
       "inputs": [
         {
@@ -121,7 +70,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            2
+            1
           ]
         },
         {
@@ -144,7 +93,7 @@
       }
     },
     {
-      "id": 4,
+      "id": 3,
       "type": "HashBidXVideo",
       "pos": [
         990,
@@ -155,15 +104,16 @@
         434
       ],
       "flags": {},
-      "order": 3,
+      "order": 2,
       "mode": 0,
       "inputs": [
         {
+          "label": "BYOK",
           "localized_name": "hashbidx",
           "name": "hashbidx",
           "shape": 7,
           "type": "HASHBIDX_AUTH",
-          "link": 1
+          "link": null
         },
         {
           "localized_name": "camera",
@@ -177,7 +127,7 @@
           "name": "first_frame",
           "shape": 7,
           "type": "IMAGE",
-          "link": 2
+          "link": 1
         },
         {
           "localized_name": "last_frame",
@@ -291,7 +241,7 @@
           "name": "video",
           "type": "VIDEO",
           "links": [
-            3
+            2
           ]
         },
         {
@@ -342,7 +292,7 @@
       }
     },
     {
-      "id": 5,
+      "id": 4,
       "type": "SaveVideo",
       "pos": [
         1490,
@@ -353,14 +303,14 @@
         400
       ],
       "flags": {},
-      "order": 4,
+      "order": 3,
       "mode": 0,
       "inputs": [
         {
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 3
+          "link": 2
         },
         {
           "localized_name": "filename_prefix",
@@ -426,25 +376,17 @@
   "links": [
     [
       1,
-      1,
-      0,
-      4,
-      0,
-      "HASHBIDX_AUTH"
-    ],
-    [
       2,
-      3,
       0,
-      4,
+      3,
       2,
       "IMAGE"
     ],
     [
+      2,
       3,
-      4,
       0,
-      5,
+      4,
       0,
       "VIDEO"
     ]
@@ -452,22 +394,10 @@
   "groups": [
     {
       "id": 1,
-      "title": "1  Your key",
-      "bounding": [
-        70,
-        146,
-        420,
-        266
-      ],
-      "color": "#8A8",
-      "flags": {}
-    },
-    {
-      "id": 2,
-      "title": "2  Your picture",
+      "title": "1  Your picture",
       "bounding": [
         550,
-        256,
+        146,
         360,
         424
       ],
@@ -475,8 +405,8 @@
       "flags": {}
     },
     {
-      "id": 3,
-      "title": "3  Make the video",
+      "id": 2,
+      "title": "2  Make the video",
       "bounding": [
         970,
         146,
@@ -487,8 +417,8 @@
       "flags": {}
     },
     {
-      "id": 4,
-      "title": "4  Result",
+      "id": 3,
+      "title": "3  Result",
       "bounding": [
         1470,
         146,
@@ -502,10 +432,10 @@
   "config": {},
   "extra": {
     "ds": {
-      "scale": 0.69,
+      "scale": 0.7,
       "offset": [
-        37,
-        -1
+        16,
+        -3
       ]
     }
   },

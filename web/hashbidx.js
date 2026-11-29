@@ -5,6 +5,8 @@
 // 3. The "HashBidX API Key" box has a "Verify and save key" button and a status line that says whether a key is
 //    saved on this computer. After a key is saved the field is emptied, so the key never sits in a canvas.
 // 4. The key dots of every HashBidX box read "BYOK".
+// 5. A message on the screen when no key is saved yet, and when a run stops in a HashBidX box, with the reason
+//    in plain words.
 // If anything here fails, the boxes still work as plain ComfyUI boxes.
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
@@ -252,16 +254,50 @@ function keyStatus(node) {
   refresh();
 }
 
-// A run that stops at the key box (no key, or a key HashBidX refuses) says so in the box as well.
+// A short message on the screen, in ComfyUI's own notification corner.
+function notify(severity, summary, detail, life) {
+  try { app.extensionManager?.toast?.add?.({ severity, summary, detail, life: life || 20000 }); } catch (e) { /* older ComfyUI */ }
+}
+
+const KEY_TEMPLATE = "00 Your HashBidX key (BYOK), start here";
+const KEY_HOW = `Open Templates > hashbidx-video > "${KEY_TEMPLATE}", paste your key and click 'Verify and save key'.`;
+
+// Opening a canvas with HashBidX boxes while no key is saved: say so once, before the first Run.
+const NEEDS_KEY = ["HashBidXVideo", "HashBidXExtendEdit", "HashBidXImage", "HashBidXShotWriter"];
+let keyHintAsked = false;
+function hintIfNoKey() {
+  if (keyHintAsked) return;
+  keyHintAsked = true;
+  setTimeout(async () => {
+    try {
+      // not while the key box itself is on the canvas: it already says so
+      if ((app.graph?._nodes || []).some((n) => (n.comfyClass || n.type) === "HashBidXAPIKey")) { keyHintAsked = false; return; }
+      const state = await (await api.fetchApi("/hashbidx/key")).json();
+      if (state && state.saved === false) notify("info", "HashBidX: save your key first", "No HashBidX key is saved on this computer yet. " + KEY_HOW + " Then come back and click Run.", 30000);
+    } catch (e) { /* the run itself will say it */ }
+  }, 1500);
+}
+
+// A run that stops in a HashBidX box says why in plain words: in the key box, and as a message on the screen
+// (ComfyUI's own message only names the box; the reason is otherwise hidden in its error log).
 api.addEventListener("execution_error", (event) => {
   try {
     const d = event?.detail || {};
-    const node = app.graph?.getNodeById?.(Number(d.node_id));
-    if (!node?.__hashbidxStatus || d.node_type !== "HashBidXAPIKey") return;
+    if (!String(d.node_type || "").startsWith("HashBidX")) return;
     let text = String(d.exception_message || "").split("\nDetails:")[0].trim();
-    if (text.startsWith("HashBidX did not accept")) text = "HashBidX did not accept this key, so it was not saved. Copy the whole key again from hashbidx.ai > API Keys and paste it above.";
-    else if (text.startsWith("No HashBidX API key yet")) text = "No key yet. Paste your HashBidX key above and click 'Verify and save key'.";
-    node.__hashbidxStatus.show(text, "bad");
+    const noKey = text.startsWith("No HashBidX API key yet");
+    const node = app.graph?.getNodeById?.(Number(d.node_id));
+    if (node?.__hashbidxStatus && d.node_type === "HashBidXAPIKey") {
+      let inBox = text;
+      if (text.startsWith("HashBidX did not accept")) inBox = "HashBidX did not accept this key, so it was not saved. Copy the whole key again from hashbidx.ai > API Keys and paste it above.";
+      else if (noKey) inBox = "No key yet. Paste your HashBidX key above and click 'Verify and save key'.";
+      node.__hashbidxStatus.show(inBox, "bad");
+      return;
+    }
+    if (!/HashBidXError/.test(String(d.exception_type || "")) || !text) return;
+    if (text.length > 600) text = text.slice(0, 600) + "...";
+    if (noKey) notify("error", "HashBidX: no key saved yet", KEY_HOW + " Then click Run here again. Nothing was charged.", 30000);
+    else notify("error", "HashBidX: what went wrong", text, 30000);
   } catch (e) { console.warn("[HashBidX]", e); }
 });
 
@@ -290,6 +326,7 @@ app.registerExtension({
       const cls = node.comfyClass || node.constructor?.comfyClass;
       if (cls in LINKED) linkModel(node, LINKED[cls]);
       if (cls === "HashBidXAPIKey") { maskKey(node); keyStatus(node); }
+      if (NEEDS_KEY.includes(cls)) hintIfNoKey();
       if (isOurs(node)) {
         labelKeyDots(node);
         // A saved canvas brings its own dot names, so label again once it is loaded.

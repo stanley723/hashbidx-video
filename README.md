@@ -36,7 +36,7 @@ Template **10 Use it in your own workflow** shows both sides. One limit today: a
 3. Paste the key into **api_key** of the **HashBidX API Key** box (it shows as dots) and click **Verify and save key**.
 4. The key is checked with HashBidX, saved on this computer and the field is emptied again. The box now shows the last four characters of the saved key. Nothing is generated or charged by this step.
 
-That is all: every HashBidX box in every template now uses the saved key, so templates 01 to 10 carry no key box. If you press **Run** before a key is saved, the run stops and tells you to open template 00; nothing is charged.
+That is all: every HashBidX box in every template now uses the saved key, so templates 01 to 10 carry no key box. If no key is saved yet, a message on the screen says so when you open a template, and a **Run** stops with the same message; nothing is charged.
 
 **BYOK dot.** Every HashBidX box has a **BYOK** dot at the top left, and the key box has a **BYOK** dot on its right. Connecting them is optional. It shows on the canvas which key a box uses, and one key box can feed any number of HashBidX boxes: copy the key box from template 00 into your canvas and drag from its **BYOK** dot to the **BYOK** dot of each box. A box with nothing on its **BYOK** dot uses the saved key.
 
